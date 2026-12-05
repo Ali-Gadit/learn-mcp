@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+BETTER_AUTH_SECRET=replace-with-32-byte-random-hex-secret
+BETTER_AUTH_URL=http://127.0.0.1:8787
+DATABASE_URL=postgresql://user:password@ep-dev.region.aws.neon.tech/neondb?sslmode=require
+# Optional target used only by `npm run db:migrate:prod` (never deployed to Workers):
+NEON_PROD_DATABASE_URL=postgresql://user:password@ep-step-05.region.aws.neon.tech/neondb?sslmode=require
