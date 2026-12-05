@@ -1,0 +1,3 @@
+# Local Wrangler variables (never commit real secrets in .dev.vars)
+BETTER_AUTH_SECRET=replace-with-32-byte-random-hex-secret
+BETTER_AUTH_URL=http://127.0.0.1:8787
