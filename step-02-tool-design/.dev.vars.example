@@ -1,0 +1,2 @@
+# Local Wrangler variables (never commit real secrets in .dev.vars)
+# Step 02 has no secrets; Workers KV binding NOTES is configured in wrangler.jsonc.
