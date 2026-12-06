@@ -1,0 +1,101 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "account_id": "bf621b59da89163dfabb2bdffe4c3f75",
+  "name": "learn-mcp-step-15",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-06",
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS_KV",
+      "id": "98ba1c534c1c40cca0bb07009d267b91"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-15-auth",
+      "database_id": "5faab882-2d1a-439e-b516-2cb22246f20e",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "dece7c734126497092d1bfb6e18e6c81"
+    },
+    {
+      "binding": "HYPERDRIVE_ENTERPRISE",
+      "id": "64df139bf3b943cbb1f272d9622c45ac"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_STATE",
+        "class_name": "UserState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["UserState"]
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "ORDER_IMPORTS_QUEUE",
+        "queue": "learn-mcp-step-15-order-imports"
+      },
+      {
+        "binding": "EVENTS_QUEUE",
+        "queue": "learn-mcp-step-15-events"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "learn-mcp-step-15-order-imports",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "learn-mcp-step-15-order-imports-dlq"
+      },
+      {
+        "queue": "learn-mcp-step-15-order-imports-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 1
+      },
+      {
+        "queue": "learn-mcp-step-15-events",
+        "max_batch_size": 25,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "learn-mcp-step-15-events-dlq"
+      },
+      {
+        "queue": "learn-mcp-step-15-events-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 1
+      }
+    ]
+  },
+  "workflows": [
+    {
+      "name": "learn-mcp-step-15-sales-report",
+      "binding": "SALES_REPORT_WORKFLOW",
+      "class_name": "GenerateSalesReportWorkflow"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-15.aligadit9192.workers.dev"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

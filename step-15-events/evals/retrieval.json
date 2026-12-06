@@ -1,0 +1,113 @@
+{
+  "policyQuestions": [
+    {
+      "id": "q01-a-standard-discount",
+      "company": "company-a",
+      "query": "What discount can a sales rep approve on a repeat hardware order without manager approval?",
+      "expectAbstain": false,
+      "expectedDoc": "discounts.md",
+      "expectedSubstring": "5% standard discount"
+    },
+    {
+      "id": "q02-a-new-customer-intro",
+      "company": "company-a",
+      "query": "What is the introductory discount allowed for a new customer account's first order above $250?",
+      "expectAbstain": false,
+      "expectedDoc": "discounts.md",
+      "expectedSubstring": "10% introductory discount"
+    },
+    {
+      "id": "q03-a-labels-discount",
+      "company": "company-a",
+      "query": "Can consumable thermal paper or label rolls receive more than 5% off?",
+      "expectAbstain": false,
+      "expectedDoc": "discounts.md",
+      "expectedSubstring": "never qualify for discounts above 5%"
+    },
+    {
+      "id": "q04-a-restocking-fee",
+      "company": "company-a",
+      "query": "What restocking fee applies when a customer returns opened non-defective hardware within 14 days?",
+      "expectAbstain": false,
+      "expectedDoc": "returns.md",
+      "expectedSubstring": "15% restocking fee"
+    },
+    {
+      "id": "q05-a-credit-hold",
+      "company": "company-a",
+      "query": "After how many days overdue does an account go on automatic credit hold?",
+      "expectAbstain": false,
+      "expectedDoc": "credit.md",
+      "expectedSubstring": "15 days overdue"
+    },
+    {
+      "id": "q06-a-abstain-warranty-travel",
+      "company": "company-a",
+      "query": "How does Stockroom reimburse employee airfare and hotel lodging for international trade shows?",
+      "expectAbstain": true
+    },
+    {
+      "id": "q07-b-new-store-cap",
+      "company": "company-b",
+      "query": "What is the maximum introductory discount cap for new store or franchise hardware kits?",
+      "expectAbstain": false,
+      "expectedDoc": "discounts.md",
+      "expectedSubstring": "capped strictly at a 5% introductory discount"
+    },
+    {
+      "id": "q08-b-promo-vp",
+      "company": "company-b",
+      "query": "Who must authorize any promotional discount above 5% in writing?",
+      "expectAbstain": false,
+      "expectedDoc": "discounts.md",
+      "expectedSubstring": "VP of Commercial Operations"
+    },
+    {
+      "id": "q09-b-opened-pos",
+      "company": "company-b",
+      "query": "Are opened POS scanners, drawers, and printers refundable if not defective?",
+      "expectAbstain": false,
+      "expectedDoc": "returns.md",
+      "expectedSubstring": "final sale and non-refundable"
+    },
+    {
+      "id": "q10-b-cold-chain-qa",
+      "company": "company-b",
+      "query": "What verification is needed before issuing replacement credit for calibrated cold-chain sensors?",
+      "expectAbstain": false,
+      "expectedDoc": "returns.md",
+      "expectedSubstring": "QA seal verification"
+    },
+    {
+      "id": "q11-b-net45-billing",
+      "company": "company-b",
+      "query": "What billing schedule and payment method do approved enterprise stores use?",
+      "expectAbstain": false,
+      "expectedDoc": "credit.md",
+      "expectedSubstring": "Net-45 consolidated monthly billing"
+    },
+    {
+      "id": "q12-b-abstain-crypto",
+      "company": "company-b",
+      "query": "Does the company settle warehouse leases using Bitcoin or Ethereum cryptocurrency?",
+      "expectAbstain": true
+    }
+  ],
+  "productQueries": [
+    {
+      "id": "p01-exact-sku",
+      "query": "STK-IOT-004",
+      "expectedProductId": "prod-sensor"
+    },
+    {
+      "id": "p02-meaning-cold-chain",
+      "query": "cold storage vaccine temperature monitor",
+      "expectedProductId": "prod-sensor"
+    },
+    {
+      "id": "p03-meaning-barcode",
+      "query": "wireless handheld 2D barcode reader for checkout",
+      "expectedProductId": "prod-scanner"
+    }
+  ]
+}
