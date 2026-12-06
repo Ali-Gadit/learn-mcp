@@ -1,0 +1,300 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "account_id": "4205d14bd9235780c4c11938d4ce152b",
+  "name": "learn-mcp-step-18",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-06",
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS_KV",
+      "id": "9f8b5e4a2b0740ea909a0da6a2e65c16"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-18-staging-auth",
+      "database_id": "8a407e28-d212-4fe1-ae16-5069ce3ce1d1",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "a644a7aec28649f98d1ffc9cb2046d4b"
+    },
+    {
+      "binding": "HYPERDRIVE_ENTERPRISE",
+      "id": "8775f775041d4743b001d99d2cbaa05d"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_STATE",
+        "class_name": "UserState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["UserState"]
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "ORDER_IMPORTS_QUEUE",
+        "queue": "learn-mcp-step-18-staging-order-imports"
+      },
+      {
+        "binding": "EVENTS_QUEUE",
+        "queue": "learn-mcp-step-18-staging-events"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "learn-mcp-step-18-staging-order-imports",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "learn-mcp-step-18-staging-order-imports-dlq"
+      },
+      {
+        "queue": "learn-mcp-step-18-staging-order-imports-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 1
+      },
+      {
+        "queue": "learn-mcp-step-18-staging-events",
+        "max_batch_size": 25,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "learn-mcp-step-18-staging-events-dlq"
+      },
+      {
+        "queue": "learn-mcp-step-18-staging-events-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 1
+      }
+    ]
+  },
+  "workflows": [
+    {
+      "name": "learn-mcp-step-18-staging-sales-report",
+      "binding": "SALES_REPORT_WORKFLOW",
+      "class_name": "GenerateSalesReportWorkflow"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "http://localhost:8787"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "env": {
+    "staging": {
+      "name": "learn-mcp-step-18-staging",
+      "kv_namespaces": [
+        {
+          "binding": "SETTINGS_KV",
+          "id": "9f8b5e4a2b0740ea909a0da6a2e65c16"
+        }
+      ],
+      "d1_databases": [
+        {
+          "binding": "AUTH_DB",
+          "database_name": "learn-mcp-step-18-staging-auth",
+          "database_id": "8a407e28-d212-4fe1-ae16-5069ce3ce1d1",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "a644a7aec28649f98d1ffc9cb2046d4b"
+        },
+        {
+          "binding": "HYPERDRIVE_ENTERPRISE",
+          "id": "8775f775041d4743b001d99d2cbaa05d"
+        }
+      ],
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "USER_STATE",
+            "class_name": "UserState"
+          }
+        ]
+      },
+      "queues": {
+        "producers": [
+          {
+            "binding": "ORDER_IMPORTS_QUEUE",
+            "queue": "learn-mcp-step-18-staging-order-imports"
+          },
+          {
+            "binding": "EVENTS_QUEUE",
+            "queue": "learn-mcp-step-18-staging-events"
+          }
+        ],
+        "consumers": [
+          {
+            "queue": "learn-mcp-step-18-staging-order-imports",
+            "max_batch_size": 10,
+            "max_batch_timeout": 5,
+            "max_retries": 3,
+            "dead_letter_queue": "learn-mcp-step-18-staging-order-imports-dlq"
+          },
+          {
+            "queue": "learn-mcp-step-18-staging-order-imports-dlq",
+            "max_batch_size": 10,
+            "max_batch_timeout": 5,
+            "max_retries": 1
+          },
+          {
+            "queue": "learn-mcp-step-18-staging-events",
+            "max_batch_size": 25,
+            "max_batch_timeout": 5,
+            "max_retries": 3,
+            "dead_letter_queue": "learn-mcp-step-18-staging-events-dlq"
+          },
+          {
+            "queue": "learn-mcp-step-18-staging-events-dlq",
+            "max_batch_size": 10,
+            "max_batch_timeout": 5,
+            "max_retries": 1
+          }
+        ]
+      },
+      "workflows": [
+        {
+          "name": "learn-mcp-step-18-staging-sales-report",
+          "binding": "SALES_REPORT_WORKFLOW",
+          "class_name": "GenerateSalesReportWorkflow"
+        }
+      ],
+      "ai": {
+        "binding": "AI"
+      },
+      "vars": {
+        "BETTER_AUTH_URL": "https://learn-mcp-step-18-staging.aligadit4.workers.dev"
+      },
+      "observability": {
+        "enabled": true,
+        "head_sampling_rate": 1,
+        "traces": {
+          "enabled": true,
+          "head_sampling_rate": 1
+        }
+      }
+    },
+    "production": {
+      "name": "learn-mcp-step-18",
+      "kv_namespaces": [
+        {
+          "binding": "SETTINGS_KV",
+          "id": "aee8fd0911b34ad2a97cd87239aedd95"
+        }
+      ],
+      "d1_databases": [
+        {
+          "binding": "AUTH_DB",
+          "database_name": "learn-mcp-step-18-auth",
+          "database_id": "478f58b5-b6b6-4ae3-897b-44ef7c8498ad",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "479780f7290c4b0aaf94b2f84503c825"
+        },
+        {
+          "binding": "HYPERDRIVE_ENTERPRISE",
+          "id": "07aee06b4f1d47c3b82f90a83e5baf04"
+        }
+      ],
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "USER_STATE",
+            "class_name": "UserState"
+          }
+        ]
+      },
+      "queues": {
+        "producers": [
+          {
+            "binding": "ORDER_IMPORTS_QUEUE",
+            "queue": "learn-mcp-step-18-order-imports"
+          },
+          {
+            "binding": "EVENTS_QUEUE",
+            "queue": "learn-mcp-step-18-events"
+          }
+        ],
+        "consumers": [
+          {
+            "queue": "learn-mcp-step-18-order-imports",
+            "max_batch_size": 10,
+            "max_batch_timeout": 5,
+            "max_retries": 3,
+            "dead_letter_queue": "learn-mcp-step-18-order-imports-dlq"
+          },
+          {
+            "queue": "learn-mcp-step-18-order-imports-dlq",
+            "max_batch_size": 10,
+            "max_batch_timeout": 5,
+            "max_retries": 1
+          },
+          {
+            "queue": "learn-mcp-step-18-events",
+            "max_batch_size": 25,
+            "max_batch_timeout": 5,
+            "max_retries": 3,
+            "dead_letter_queue": "learn-mcp-step-18-events-dlq"
+          },
+          {
+            "queue": "learn-mcp-step-18-events-dlq",
+            "max_batch_size": 10,
+            "max_batch_timeout": 5,
+            "max_retries": 1
+          }
+        ]
+      },
+      "workflows": [
+        {
+          "name": "learn-mcp-step-18-sales-report",
+          "binding": "SALES_REPORT_WORKFLOW",
+          "class_name": "GenerateSalesReportWorkflow"
+        }
+      ],
+      "ai": {
+        "binding": "AI"
+      },
+      "vars": {
+        "BETTER_AUTH_URL": "https://learn-mcp-step-18.aligadit4.workers.dev"
+      },
+      "observability": {
+        "enabled": true,
+        "head_sampling_rate": 1,
+        "traces": {
+          "enabled": true,
+          "head_sampling_rate": 1
+        }
+      }
+    }
+  }
+}
