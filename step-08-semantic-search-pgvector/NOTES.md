@@ -2,7 +2,7 @@
 
 - **Live MCP URL:** `https://learn-mcp-step-08.codeverseinnovation.workers.dev/mcp`
 - **Health Endpoint:** `https://learn-mcp-step-08.codeverseinnovation.workers.dev/health`
-- **Project Defence Video #2 (Milestone Step 08):** `[TODO — Add YouTube Unlisted / Loom link covering pgvector HNSW indexing, bge-m3 1,024-dim invariant, hybrid SKU+semantic lookup, cross-tenant RLS/dedicated policy isolation, and the retrieval eval before tagging step-08-done]`
+- **Project Defence Video #2 (Milestone Step 08):** https://www.youtube.com/watch?v=5BDdoQ-XpcE
 
 ---
 
