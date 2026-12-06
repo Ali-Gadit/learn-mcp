@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["./worker-configuration.d.ts", "node"],
+    "strict": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "db/**/*.ts",
+    "evals/**/*.ts",
+    "test/**/*.ts",
+    "widgets/**/*.ts",
+    "widgets/**/*.tsx",
+    "vitest.config.ts"
+  ]
+}
