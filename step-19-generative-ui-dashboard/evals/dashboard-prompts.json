@@ -1,0 +1,22 @@
+[
+  { "id": "dash-01", "role": "manager", "intent": "Executive check-in", "prompt": "How did sales perform overall in 2026 and what is our projected run-rate?", "expectedTool": "get_sales_kpi_overview", "expectedWidget": "kpi-overview" },
+  { "id": "dash-02", "role": "manager", "intent": "Quarter forecast", "prompt": "Show me Q4 2026 KPIs, top customer, top product, and forecast pipeline.", "expectedTool": "get_sales_kpi_overview", "expectedWidget": "kpi-overview" },
+  { "id": "dash-03", "role": "manager", "intent": "Monthly chart", "prompt": "Plot monthly completed sales revenue across 2026 so we can spot seasonal peaks.", "expectedTool": "get_sales_summary", "expectedWidget": "sales-chart" },
+  { "id": "dash-04", "role": "manager", "intent": "Product revenue ranking", "prompt": "Break down revenue by product SKU in a chart.", "expectedTool": "get_sales_summary", "expectedWidget": "sales-chart" },
+  { "id": "dash-05", "role": "manager", "intent": "Customer revenue ranking", "prompt": "Chart our top buying retail customers by revenue this quarter.", "expectedTool": "get_sales_summary", "expectedWidget": "sales-chart" },
+  { "id": "dash-06", "role": "staff", "intent": "Inspect order list", "prompt": "Show our 15 latest orders in an interactive table.", "expectedTool": "list_orders", "expectedWidget": "orders-table" },
+  { "id": "dash-07", "role": "staff", "intent": "Filter pending orders", "prompt": "List all pending customer orders waiting for fulfillment.", "expectedTool": "list_orders", "expectedWidget": "orders-table" },
+  { "id": "dash-08", "role": "staff", "intent": "Interactive phone order", "prompt": "Open the interactive order form so I can enter a wholesale order.", "expectedTool": "open_order_form", "expectedWidget": "order-form" },
+  { "id": "dash-09", "role": "staff", "intent": "Draft + imports workspace", "prompt": "Show my pending CSV imports alongside what is in my current order draft.", "expectedTool": "get_operations_overview", "expectedWidget": "ops-board" },
+  { "id": "dash-10", "role": "manager", "intent": "Ops pulse", "prompt": "Give me the live operations overview: draft state, imports queue, and workflow runs.", "expectedTool": "get_operations_overview", "expectedWidget": "ops-board" },
+  { "id": "dash-11", "role": "manager", "intent": "Full fiscal report task", "prompt": "Launch the durable 2026 sales report task and open its progress view.", "expectedTool": "generate_sales_report", "expectedWidget": "task-status" },
+  { "id": "dash-12", "role": "manager", "intent": "Check report run", "prompt": "Track live Workflow status for sales report run rep-2026-001.", "expectedTool": "get_report_status", "expectedWidget": "task-status" },
+  { "id": "dash-13", "role": "staff", "intent": "High-value check", "prompt": "How many high-value orders have crossed our company threshold this year?", "expectedTool": "get_sales_kpi_overview", "expectedWidget": "kpi-overview" },
+  { "id": "dash-14", "role": "staff", "intent": "Catalog lookup", "prompt": "Search our catalog for warehouse barcode scanners and label printers.", "expectedTool": "find_products", "expectedWidget": null },
+  { "id": "dash-15", "role": "staff", "intent": "Policy lookup", "prompt": "What are our return rules and restocking policy for unopened hardware?", "expectedTool": "search_sales_policy", "expectedWidget": null },
+  { "id": "dash-16", "role": "manager", "intent": "Approve workflow", "prompt": "Approve and publish report run rep-2026-001 after manager review.", "expectedTool": "approve_report", "expectedWidget": null },
+  { "id": "dash-17", "role": "staff", "intent": "Quick order draft item", "prompt": "Add 4 units of prod-scanner to my draft order.", "expectedTool": "add_to_draft", "expectedWidget": null },
+  { "id": "dash-18", "role": "manager", "intent": "Check event feed", "prompt": "Poll recent sales threshold alerts and order events.", "expectedTool": "list_recent_events", "expectedWidget": null },
+  { "id": "dash-19", "role": "manager", "intent": "Audit inspection", "prompt": "Show our company's recent MCP security audit entries.", "expectedTool": "list_audit_logs", "expectedWidget": null },
+  { "id": "dash-20", "role": "staff", "intent": "Company context", "prompt": "Which company settings, currency, and workspaces am I connected to?", "expectedTool": "get_company_settings", "expectedWidget": null }
+]

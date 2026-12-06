@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local Worker dev/tests. Never commit .dev.vars or .env.
+BETTER_AUTH_SECRET=replace-with-32-byte-random-hex-secret
+CONFIRMATION_HMAC_SECRET=replace-with-32-byte-random-hmac-secret
+BETTER_AUTH_URL=http://127.0.0.1:8787
+USE_TEST_EMBEDDER=true
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://stockroom_app:replace-with-password@ep-dev.region.aws.neon.tech/neondb?sslmode=require
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_ENTERPRISE=postgresql://stockroom_app:replace-with-password@ep-dev.region.aws.neon.tech/enterprise_dev?sslmode=require
+# Place MIGRATE_* owner URIs, CONNECTOR_ROLE_PASSWORD, and WORKERS_AI_API_TOKEN (never CLOUDFLARE_API_TOKEN) in .env.
