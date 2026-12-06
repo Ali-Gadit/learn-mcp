@@ -1,0 +1,272 @@
+[
+  {
+    "id": "eval-01",
+    "role": "staff",
+    "mode": "read",
+    "prompt": "Show our 10 most recent orders for this week so I can check fulfillment.",
+    "expectedTool": "list_orders",
+    "expectedArgsHint": { "limit": 10 },
+    "expectedWidget": "orders-table"
+  },
+  {
+    "id": "eval-02",
+    "role": "manager",
+    "mode": "read",
+    "prompt": "Show me only pending orders right now.",
+    "expectedTool": "list_orders",
+    "expectedArgsHint": { "status": "pending" },
+    "expectedWidget": "orders-table"
+  },
+  {
+    "id": "eval-03",
+    "role": "manager",
+    "mode": "read",
+    "prompt": "How did total sales and average order value perform this quarter?",
+    "expectedTool": "get_sales_summary",
+    "expectedArgsHint": {},
+    "expectedWidget": "sales-chart"
+  },
+  {
+    "id": "eval-04",
+    "role": "manager",
+    "mode": "read",
+    "prompt": "Give me a sales chart for Q1 2026.",
+    "expectedTool": "get_sales_summary",
+    "expectedArgsHint": { "fromDate": "2026-01-01", "toDate": "2026-03-31" },
+    "expectedWidget": "sales-chart"
+  },
+  {
+    "id": "eval-05",
+    "role": "staff",
+    "mode": "read",
+    "prompt": "Open the interactive order entry form so I can log a phone order.",
+    "expectedTool": "open_order_form",
+    "expectedArgsHint": {},
+    "expectedWidget": "order-form"
+  },
+  {
+    "id": "eval-06",
+    "role": "staff",
+    "mode": "read",
+    "prompt": "Which customers and products are currently active in our catalog?",
+    "expectedTool": "list_catalog_and_customers",
+    "expectedArgsHint": {},
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-07",
+    "role": "staff",
+    "mode": "write",
+    "prompt": "Create a pending order for customer cust-alpha with 2 units of prod-scanner.",
+    "expectedTool": "create_order",
+    "expectedArgsHint": { "customerId": "cust-alpha", "status": "pending" },
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-08",
+    "role": "manager",
+    "mode": "write",
+    "prompt": "Cancel order ord-123 because the retailer switched shipment dates.",
+    "expectedTool": "cancel_order",
+    "expectedArgsHint": { "orderId": "ord-123" },
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-09",
+    "role": "staff",
+    "mode": "write",
+    "prompt": "Add 5 units of prod-labels to my current order draft.",
+    "expectedTool": "add_to_draft",
+    "expectedArgsHint": { "productId": "prod-labels", "quantity": 5 },
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-10",
+    "role": "staff",
+    "mode": "read",
+    "prompt": "What items are sitting in my unfinished order draft?",
+    "expectedTool": "view_draft",
+    "expectedArgsHint": {},
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-11",
+    "role": "staff",
+    "mode": "write",
+    "prompt": "Discard my current order draft and start fresh.",
+    "expectedTool": "clear_draft",
+    "expectedArgsHint": {},
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-12",
+    "role": "staff",
+    "mode": "write",
+    "prompt": "Submit my draft order for customer cust-northgate.",
+    "expectedTool": "submit_draft",
+    "expectedArgsHint": { "customerId": "cust-northgate" },
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-13",
+    "role": "staff",
+    "mode": "write",
+    "prompt": "Import this CSV batch of back-office orders: row 1 customer cust-a SKU STK-POS-001 qty 3.",
+    "expectedTool": "bulk_import_orders",
+    "expectedArgsHint": {},
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-14",
+    "role": "staff",
+    "mode": "read",
+    "prompt": "Check whether bulk import imp-abc123 finished cleanly or had failed rows.",
+    "expectedTool": "get_import_status",
+    "expectedArgsHint": { "importId": "imp-abc123" },
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-15",
+    "role": "manager",
+    "mode": "write",
+    "prompt": "Generate the durable 2026 sales report task and show me its progress widget.",
+    "expectedTool": "generate_sales_report",
+    "expectedArgsHint": { "year": 2026 },
+    "expectedWidget": "task-status"
+  },
+  {
+    "id": "eval-16",
+    "role": "manager",
+    "mode": "write",
+    "prompt": "Start a 2025 year-end sales report workflow that waits for manager approval.",
+    "expectedTool": "start_sales_report",
+    "expectedArgsHint": { "year": 2025 },
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-17",
+    "role": "manager",
+    "mode": "read",
+    "prompt": "Show live status and breakdown for sales report run rep-2026-001.",
+    "expectedTool": "get_report_status",
+    "expectedArgsHint": { "runId": "rep-2026-001" },
+    "expectedWidget": "task-status"
+  },
+  {
+    "id": "eval-18",
+    "role": "manager",
+    "mode": "write",
+    "prompt": "Approve and publish year-end report run rep-2026-001 with note Q4 signed off.",
+    "expectedTool": "approve_report",
+    "expectedArgsHint": { "runId": "rep-2026-001", "approved": true },
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-19",
+    "role": "manager",
+    "mode": "write",
+    "prompt": "Subscribe our company to order.created and sales.threshold_reached events in polling mode.",
+    "expectedTool": "subscribe_events",
+    "expectedArgsHint": { "deliveryMode": "poll" },
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-20",
+    "role": "staff",
+    "mode": "read",
+    "prompt": "Poll recent business events to see if we crossed our monthly revenue threshold.",
+    "expectedTool": "list_recent_events",
+    "expectedArgsHint": {},
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-21",
+    "role": "staff",
+    "mode": "read",
+    "prompt": "What is our company's return policy window for opened barcode scanners?",
+    "expectedTool": "search_sales_policy",
+    "expectedArgsHint": { "query": "return policy window opened scanners" },
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-22",
+    "role": "staff",
+    "mode": "read",
+    "prompt": "Find warehouse equipment suitable for counting heavy pallets.",
+    "expectedTool": "find_products",
+    "expectedArgsHint": { "query": "heavy pallets scale warehouse" },
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-23",
+    "role": "manager",
+    "mode": "write",
+    "prompt": "Index our updated 2026 Net-30 wholesaler credit policy document into semantic search.",
+    "expectedTool": "add_policy_document",
+    "expectedArgsHint": {},
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-24",
+    "role": "staff",
+    "mode": "read",
+    "prompt": "Which Stockroom company workspace am I currently signed into, and what others can I access?",
+    "expectedTool": "list_my_companies",
+    "expectedArgsHint": {},
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-25",
+    "role": "staff",
+    "mode": "read",
+    "prompt": "Check our company's currency and high-value order alert threshold.",
+    "expectedTool": "get_company_settings",
+    "expectedArgsHint": {},
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-26",
+    "role": "manager",
+    "mode": "write",
+    "prompt": "Update our company's high-value alert threshold to $5,000.",
+    "expectedTool": "update_company_settings",
+    "expectedArgsHint": { "highValueThresholdCents": 500000 },
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-27",
+    "role": "manager",
+    "mode": "write",
+    "prompt": "Update our company sales playbook Q4 revenue target to $250,000.",
+    "expectedTool": "update_company_playbook",
+    "expectedArgsHint": {},
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-28",
+    "role": "manager",
+    "mode": "read",
+    "prompt": "Who are the current team members and admins in this Stockroom workspace?",
+    "expectedTool": "list_company_members",
+    "expectedArgsHint": {},
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-29",
+    "role": "manager",
+    "mode": "write",
+    "prompt": "Invite ops-lead@northgate.example as an admin into our Stockroom company.",
+    "expectedTool": "invite_member",
+    "expectedArgsHint": { "email": "ops-lead@northgate.example", "role": "admin" },
+    "expectedWidget": null
+  },
+  {
+    "id": "eval-30",
+    "role": "manager",
+    "mode": "read",
+    "prompt": "Show our recent security audit log entries including any denied or confirmation-required calls.",
+    "expectedTool": "list_audit_logs",
+    "expectedArgsHint": { "limit": 20 },
+    "expectedWidget": null
+  }
+]
