@@ -30,7 +30,7 @@ https://learn-mcp-step-04.codeverseinnovation.workers.dev/mcp
   - `/health` (`200`), `/.well-known/oauth-protected-resource/mcp` (`200`), `/.well-known/oauth-authorization-server` (`200`), `/api/auth/jwks` (`200` with Ed25519 JWK), `/login` (`200`), `/consent` (`200`), `POST /mcp` unauthenticated (`401` + Bearer `WWW-Authenticate`).
 
 ### Project Defence — Milestone 1 (Steps 01–04)
-- Video link: _(Add unlisted video link after recording <= 5 min walkthrough)_
+- Video link: https://youtu.be/YnApjYCXBek?si=OPCpFEr3ME7yGOc1
 
 ### Reflection
 - **What I learned:** How Better Auth's `mcp()`, `cimd()`, `organization()`, and `jwt()` plugins work together inside a stateless Cloudflare Worker to issue resource-bound OAuth 2.1 tokens and resolve per-request tenant context from live D1 membership rows.
