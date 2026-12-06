@@ -1,0 +1,39 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-09",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-06",
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS_KV",
+      "id": "c61683841e9c42b79f41413a89e4a42b"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-09-auth",
+      "database_id": "ec97d7ad-7981-4e27-b88c-3659c161b94e",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "3d287e6ea3dc4fa9a2f74d17708c3c2d"
+    },
+    {
+      "binding": "HYPERDRIVE_ENTERPRISE",
+      "id": "508bc33c0fff4c70b7f0a3032ec25cb5"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-09.codeverseinnovation.workers.dev"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
