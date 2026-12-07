@@ -3,7 +3,7 @@ Live MCP URL: https://learn-mcp-step-11.codeverseinnovation.workers.dev/mcp
 ## Step 11: Per-User State with Durable Objects (`learn-mcp-step-11`)
 
 Built on top of Step 10 (`learn-mcp-step-10`) with isolated Step 11 resources:
-- **Worker:** `learn-mcp-step-11` (`compatibility_date`: `2026-12-06`, Version ID `69639ac7-690d-4d35-8c0e-cd5ed6515ff5`)
+- **Worker:** `learn-mcp-step-11` (`compatibility_date`: `2026-12-06`, Version ID `11b15a6a-dba9-4554-b8b0-f85876c49d8e`)
 - **Durable Object binding:** `USER_STATE` -> class `UserState` (SQLite-backed via `"new_sqlite_classes": ["UserState"]`, migration `v1`)
 - **D1 auth database:** `learn-mcp-step-11-auth` (`fa689dab-36a0-49c6-b654-62a138a38f40`)
 - **Workers KV (`SETTINGS_KV`):** `44ab413d8da44fc28a73f01e06d6de5e`
@@ -23,10 +23,10 @@ Built on top of Step 10 (`learn-mcp-step-10`) with isolated Step 11 resources:
 - **Multi-call draft flow:** `add_to_draft`, `view_draft`, `clear_draft`, and `submit_draft` validate customer/product IDs against the tenant's Neon catalog, store draft items in `UserState`, and write finalized orders through `createOrder` in Neon.
 - **Idempotent submission:** Each draft carries a generated `draftId` persisted onto `public.orders.draft_id`. If a transient failure happens after Neon commits but before `clearDraft` runs, retrying `submit_draft` returns the saved order rather than creating a duplicate row.
 - **24-hour alarm cleanup:** Every `addToDraft` call resets `ctx.storage.setAlarm(Date.now() + 24 * 60 * 60 * 1000)`. When no requests arrive for 24 hours, Cloudflare wakes `alarm()` automatically to delete abandoned draft state so stale drafts never accumulate.
-- **Exact write rate limit:** `consumeWriteQuota()` checks a sliding 60-second window (max 20 write calls per user per minute) at the start of every write tool (`create_order`, `add_to_draft`, `clear_draft`, `submit_draft`, `add_policy_document`, `update_company_settings`, `update_company_playbook`, `invite_member`, `remove_member`) and returns a clear `isError: true` recovery message with exact wait seconds and reset ISO timestamp.
+- **Exact write rate limit:** `consumeWriteQuota()` checks a sliding 60-second window (max 10 write calls per user per minute) at the start of every write tool (`create_order`, `add_to_draft`, `clear_draft`, `submit_draft`, `add_policy_document`, `update_company_settings`, `update_company_playbook`, `invite_member`, `remove_member`) and returns a clear `isError: true` recovery message with exact wait seconds and reset ISO timestamp.
 
 ## Test Verification
-- `vitest run` in Workers runtime: `2/2` files, `8/8` tests passed — covering multi-call draft persistence, `submit_draft` idempotent replay, `clear_draft`, direct `runDurableObjectAlarm` 24h cleanup execution, 22-call parallel `Promise.all` burst proving exact 20 writes/min limit, and cross-org isolation for the same `userId` belonging to two organizations.
+- `vitest run` in Workers runtime: `2/2` files, `8/8` tests passed — covering multi-call draft persistence, `submit_draft` idempotent replay, `clear_draft`, direct `runDurableObjectAlarm` 24h cleanup execution, 22-call parallel `Promise.all` burst proving exact 10 writes/min limit, and cross-org isolation for the same `userId` belonging to two organizations.
 
 ## Reflection
 - **What I learned:** Why Durable Objects run single-threaded per named key with SQLite transactions, making per-user rate limits and multi-turn drafts atomic without polluting Postgres with half-built orders.

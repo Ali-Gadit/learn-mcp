@@ -1,7 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { type TenantContext, tenantObjectName } from "./tenant";
 
-export const WRITE_RATE_LIMIT = 20;
+export const WRITE_RATE_LIMIT = 10;
 export const WRITE_RATE_WINDOW_MS = 60_000;
 export const DRAFT_INACTIVITY_TTL_MS = 24 * 60 * 60 * 1000;
 export const MAX_DRAFT_ITEMS = 25;
@@ -69,7 +69,7 @@ export function getUserStateStub(
 /**
  * SQLite-backed per-user/per-company Durable Object storing:
  * 1) Multi-call draft orders with 24-hour inactivity expiry via Durable Object Alarm
- * 2) Strongly consistent sliding-window write rate limits (20 write calls / 60s)
+ * 2) Strongly consistent sliding-window write rate limits (10 write calls / 60s)
  */
 export class UserState extends DurableObject<Env> {
   constructor(ctx: DurableObjectState, env: Env) {

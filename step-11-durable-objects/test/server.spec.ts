@@ -681,7 +681,7 @@ describe("learn-mcp-step-11 Durable Objects draft orders, rate limits & alarms t
     ).toBe(true);
   });
 
-  it("enforces exact 20 writes/min per user under parallel bursts with recoverable retry guidance", async () => {
+  it("enforces exact 10 writes/min per user under parallel bursts with recoverable retry guidance", async () => {
     const burstUser = await signUpAndCreateMcpToken({
       email: `burst-user-${crypto.randomUUID().slice(0, 6)}@stockroom.example`,
       name: "Burst Rate User",
@@ -709,8 +709,8 @@ describe("learn-mcp-step-11 Durable Objects draft orders, rate limits & alarms t
       (r) => (r.body.result as { isError?: boolean }).isError === true,
     );
 
-    expect(allowed).toHaveLength(20);
-    expect(blocked).toHaveLength(2);
+    expect(allowed).toHaveLength(10);
+    expect(blocked).toHaveLength(12);
     for (const failRes of blocked) {
       const msg =
         (failRes.body.result as { content: Array<{ text: string }> }).content[0]
