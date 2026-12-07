@@ -39,7 +39,10 @@ jobs:
         run: npm run evals -- --validate-only
 
       - name: Typecheck and build widgets
-        run: npm run typecheck
+        run: |
+          cp .dev.vars.example .dev.vars
+          npm run typecheck
+          rm -f .dev.vars
 
       - name: Run Workers runtime & cross-tenant isolation tests
         env:
