@@ -1,0 +1,115 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "account_id": "4205d14bd9235780c4c11938d4ce152b",
+  "name": "learn-mcp-step-20",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-06",
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS_KV",
+      "id": "15d483ba91e54ac6802a186fb3e10a8b"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-20-auth",
+      "database_id": "c42aba3f-3733-41d9-abcb-4cef32917d37",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "3776815c480b4e8cbd8d0e7860687de3"
+    },
+    {
+      "binding": "HYPERDRIVE_ENTERPRISE",
+      "id": "bd2c95c0891542bea9cf43c2a1851a8f"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_STATE",
+        "class_name": "UserState"
+      },
+      {
+        "name": "BILLING_METER",
+        "class_name": "BillingMeter"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["UserState"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["BillingMeter"]
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "ORDER_IMPORTS_QUEUE",
+        "queue": "learn-mcp-step-20-order-imports"
+      },
+      {
+        "binding": "EVENTS_QUEUE",
+        "queue": "learn-mcp-step-20-events"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "learn-mcp-step-20-order-imports",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "learn-mcp-step-20-order-imports-dlq"
+      },
+      {
+        "queue": "learn-mcp-step-20-order-imports-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 1
+      },
+      {
+        "queue": "learn-mcp-step-20-events",
+        "max_batch_size": 25,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "learn-mcp-step-20-events-dlq"
+      },
+      {
+        "queue": "learn-mcp-step-20-events-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 1
+      }
+    ]
+  },
+  "workflows": [
+    {
+      "name": "learn-mcp-step-20-sales-report",
+      "binding": "SALES_REPORT_WORKFLOW",
+      "class_name": "GenerateSalesReportWorkflow"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-20.aligadit4.workers.dev",
+    "DIRECTORY_MODE": "standard"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  }
+}
