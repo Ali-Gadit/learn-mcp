@@ -46,7 +46,7 @@ Full assets, data boundaries, 8 ranked threats, server mitigations, proof tests,
 - Live deployment probes (`https://learn-mcp-step-16.aligadit9192.workers.dev`):
   - `GET /health`, `GET /.well-known/oauth-authorization-server`, `GET /.well-known/oauth-protected-resource`, `GET /api/auth/jwks`, `GET /login`, `GET /consent`, `GET /accept-invite`: all returned `200`.
   - Unauthenticated `POST /mcp`: returned `401`.
-- Client end-to-end screenshots (`claude.png`, `chatgpt.png`): pending interactive browser/desktop capture before tagging `step-16-done`.
+- Client end-to-end screenshots (`claude.png`, `claude-2.png`, `claude-3.png`, `claude-4.png`, `chatgpt.png`–`chatgpt-5.png`): captured and committed showing confirmed & tampered `cancel_order` refusals, indirect prompt injection treated passively, and `list_audit_logs` + `list_orders` operating cleanly.
 
 ## Reflection
 
