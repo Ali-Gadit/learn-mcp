@@ -38,7 +38,7 @@ Instead of forcing managers through fixed navigation menus or letting the model 
 - `npm run typecheck`: built all `6` widgets + skill bundles, generated `worker-configuration.d.ts`, `tsc` exited `0`.
 - `npm test` (`vitest run`): `2` test files passed (**`23/23`** tests — `19/19` in `test/server.spec.ts`, `4/4` in `test/tenancy/isolation.spec.ts`), proving all 6 widget bundles, cross-company isolation on `get_sales_kpi_overview` + `get_operations_overview`, DO draft vs Neon isolation, and XSS-safe plain data handling.
 - Live probes (`https://learn-mcp-step-19.aligadit4.workers.dev`): `/health`, `/.well-known/*`, `/api/auth/jwks`, `/login`, `/consent`, `/accept-invite` -> `200`; unauthenticated `POST /mcp` -> `401`.
-- Client screenshots (`claude.png`, `chatgpt.png`): pending interactive capture showing two different dashboard intents rendering two distinct widgets before tagging `step-19-done`.
+- Client screenshots (`claude.png`, `claude-2.png`, `chatgpt.png`, `chatgpt-2.png`): captured and committed proving two distinct intents automatically rendering `Stockroom Sales KPI & Forecast Snapshot` (`kpi-overview` + `sales-chart`) and `Stockroom Operations Workspace` (`ops-board`) across both `claude.ai` and ChatGPT.
 
 ## Reflection
 
