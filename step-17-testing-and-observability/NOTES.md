@@ -36,7 +36,7 @@
 
 ## Client & Screenshot Status
 
-- Pending interactive manual eval pass & screenshot capture (`claude.png`, `chatgpt.png`) showing passing CI, eval results, and live Workers logs/traces before tagging `step-17-done`.
+- Captured and committed screenshots (`claude.png`, `chatgpt.png`, `ci.png`, and `trace.png`) proving passing GitHub Actions CI (`#16`, run `47833179894`), `30`-prompt eval schema validation, live Claude & ChatGPT execution, and end-to-end Cloudflare Workers Observability trace waterfall (`d9484a18b95235eb6b04352c4123d655`).
 
 ## Reflection
 
