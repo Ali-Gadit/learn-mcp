@@ -49,7 +49,7 @@
 ## Client Support & Defence Recording
 
 - Client Support Matrix (`https://modelcontextprotocol.io/extensions/client-matrix`): Claude doesn't yet support `io.modelcontextprotocol/events` push natively, and ChatGPT supports webhook delivery only; both clients work seamlessly via `subscribe_events` and `list_recent_events`.
-- Project Defence Video #4 link: _(add YouTube link before final submission + screenshots `claude.png` / `chatgpt.png`)_.
+- Project Defence Video #4 link: https://youtu.be/XrUsOeV-5H4
 
 ## Reflection
 
