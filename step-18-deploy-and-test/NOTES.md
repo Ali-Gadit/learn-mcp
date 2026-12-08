@@ -33,8 +33,8 @@
 
 ## Cross-Client Manual Verification & Defence Video #5
 
-- Manual test checklist ready in [`TESTING.md`](./TESTING.md) for `claude.ai`, Claude Desktop, and ChatGPT Plugins.
-- Project Defence Video #5 link & screenshots (`claude.png`, `chatgpt.png`): pending interactive capture before adding tag `step-18-done`.
+- Cross-client screenshots committed: `claude.png`–`claude-4.png` (`claude.ai`), `claude-desktop.png`–`claude-desktop-2.png` (Claude Desktop), and `chatgpt.png`–`chatgpt-3.png` (ChatGPT).
+- Project Defence Video #5 link: pending upload before adding tag `step-18-done`.
 
 ## Reflection
 
