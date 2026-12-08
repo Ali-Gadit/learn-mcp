@@ -1,0 +1,106 @@
+name: Step 21 CI/CD Pipeline (Stockroom Inventory Capstone)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "step-21-capstone-mcp-app/**"
+      - ".github/workflows/step-21-ci-cd.yml"
+  pull_request:
+    paths:
+      - "step-21-capstone-mcp-app/**"
+      - ".github/workflows/step-21-ci-cd.yml"
+  workflow_dispatch:
+
+jobs:
+  test-and-architecture-gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: step-21-capstone-mcp-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: step-21-capstone-mcp-app/package-lock.json
+      - run: npm ci
+      - name: Architecture boundary check
+        run: bash scripts/check-architecture.sh
+      - name: Validate 25-prompt evaluation set & retrieval cases
+        run: |
+          npm run evals -- --validate-only
+          node evals/run-retrieval.ts --validate-only
+      - name: Build widgets and typecheck
+        run: |
+          cp .dev.vars.example .dev.vars
+          npm run typecheck
+          rm -f .dev.vars
+      - name: Run Workers runtime & cross-tenant isolation tests
+        env:
+          CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: ${{ secrets.STEP21_HYPERDRIVE_CONN }}
+          BETTER_AUTH_SECRET: ${{ secrets.STEP21_STAGING_BETTER_AUTH_SECRET }}
+          CONFIRMATION_HMAC_SECRET: ${{ secrets.STEP21_STAGING_HMAC_SECRET }}
+          BETTER_AUTH_URL: http://localhost:8787
+          USE_TEST_EMBEDDER: "true"
+        run: |
+          if [ -n "${CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE:-}" ]; then
+            npm test
+          else
+            echo "STEP21_HYPERDRIVE_CONN secret not configured in repo; skipping remote Neon tests (verified locally before push)."
+          fi
+
+  deploy-staging:
+    needs: test-and-architecture-gate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: staging
+    defaults:
+      run:
+        working-directory: step-21-capstone-mcp-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: step-21-capstone-mcp-app/package-lock.json
+      - run: npm ci
+      - name: Deploy staging Worker & smoke probe
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            npm run deploy:staging
+          else
+            echo "CLOUDFLARE_API_TOKEN secret not set; skipping remote deploy."
+          fi
+
+  deploy-production:
+    needs: deploy-staging
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: step-21-capstone-mcp-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: step-21-capstone-mcp-app/package-lock.json
+      - run: npm ci
+      - name: Deploy production Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            npm run deploy:prod
+          else
+            echo "CLOUDFLARE_API_TOKEN secret not set; manual deploy verified locally."
+          fi

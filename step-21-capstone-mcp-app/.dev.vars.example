@@ -1,0 +1,13 @@
+# Copy to .dev.vars for local Worker dev/tests. Never commit .dev.vars or .env.
+BETTER_AUTH_SECRET=replace-with-32-byte-random-hex-secret
+CONFIRMATION_HMAC_SECRET=replace-with-32-byte-random-hmac-secret
+BETTER_AUTH_URL=http://127.0.0.1:8787
+USE_TEST_EMBEDDER=true
+DIRECTORY_MODE=standard
+# Test-mode Stripe configuration (ALWAYS sk_test_... / rk_test_... — NEVER sk_live_...):
+# STRIPE_SECRET_KEY=sk_test_replace_with_stripe_test_key
+STRIPE_WEBHOOK_SECRET=whsec_test_replace_with_stripe_webhook_secret
+STRIPE_PRO_PRICE_ID=price_test_pro_monthly
+STRIPE_TEAM_PRICE_ID=price_test_team_monthly
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://stockroom_app:replace-with-password@ep-dev.region.aws.neon.tech/neondb?sslmode=require
+# Place MIGRATE_STAGING_DATABASE_URL / MIGRATE_PROD_DATABASE_URL, CONNECTOR_ROLE_PASSWORD, and WORKERS_AI_API_TOKEN in .env.

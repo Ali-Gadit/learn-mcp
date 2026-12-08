@@ -1,0 +1,49 @@
+{
+  "supplierPolicyQuestions": [
+    {
+      "id": "ret-01",
+      "query": "What is Acme's policy for damaged chilled yogurt delivered above 4 degrees Celsius?",
+      "expectAbstain": false,
+      "expectedDocSlug": "acme-cold-chain-terms.md",
+      "expectedLine": 2
+    },
+    {
+      "id": "ret-02",
+      "query": "Can we return unopened bottles of pantry olive oil without a restocking fee?",
+      "expectAbstain": false,
+      "expectedDocSlug": "acme-cold-chain-terms.md",
+      "expectedLine": 3
+    },
+    {
+      "id": "ret-03",
+      "query": "What is Indus Grain minimum order quantity MOQ for basmati rice sacks?",
+      "expectAbstain": false,
+      "expectedDocSlug": "indus-grain-moq-terms.md",
+      "expectedLine": 1
+    },
+    {
+      "id": "ret-04",
+      "query": "What happens if spice moisture tests above 13%?",
+      "expectAbstain": false,
+      "expectedDocSlug": "indus-grain-moq-terms.md",
+      "expectedLine": 2
+    },
+    {
+      "id": "ret-05",
+      "query": "What is our CEO's favorite weekend travel destination and frequent flyer number?",
+      "expectAbstain": true
+    }
+  ],
+  "catalogQueries": [
+    {
+      "id": "cat-01",
+      "query": "chilled dairy yogurt",
+      "expectedSku": "HFD-CLD-301"
+    },
+    {
+      "id": "cat-02",
+      "query": "basmati rice bags",
+      "expectedSku": "HFD-GRN-101"
+    }
+  ]
+}
