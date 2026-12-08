@@ -34,7 +34,7 @@
 ## Cross-Client Manual Verification & Defence Video #5
 
 - Cross-client screenshots committed: `claude.png`–`claude-4.png` (`claude.ai`), `claude-desktop.png`–`claude-desktop-2.png` (Claude Desktop), and `chatgpt.png`–`chatgpt-3.png` (ChatGPT).
-- Project Defence Video #5 link: pending upload before adding tag `step-18-done`.
+- Project Defence Video #5 link: https://www.youtube.com/watch?v=mjfi7l8ZM1A
 
 ## Reflection
 
